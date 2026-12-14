@@ -1,11 +1,11 @@
 # Replace with your unique project name
 Color Vision Predictor 
 ## Description
-Will determine the tonal value of the chosen color(Red Green or Blue)
+Will determine how visible a set of colors would be for a user with certain Color Blindness to see.
 **version 1.0**
 
 Replace with a description of *what* your program does (not *how* it works)
-Project asks for a color from a set of Red Green and Blue. It then asks for the user to input an RGB value between 0 and 255. It will then tell then if that type of color value will be hard for people with color blindness to see.
+Project will ask user to select which Color Blindness type to test for. Afterwards, it will read a color file to determine which colors in the text file will be hard for someone with either protanomaly or tritanamoly to distinguish
 
 ## Developer
 
@@ -16,12 +16,14 @@ Chijioke Ihejirika
 To run the program, give the following commands:
 
 ```
-g++ --std=c++11 *.cpp -o cvp
-./cvp
+protanomaly OR tritanomaly
 ```
 
 Here is an example of the program running:
 
 ```
-Replace this with a copy-pasted example of the input/output of your program running.
+What color blindness type would you like to test for?(protanomaly, tritanomaly)
+protanomaly
+The color Red will be difficult for the someone with tritanamoly to distinguish
+The color Green will be difficult for the someone with tritanamoly to distinguish
 ```
