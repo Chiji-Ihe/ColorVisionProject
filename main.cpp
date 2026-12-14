@@ -1,34 +1,80 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include "Color.h"
 #include<fstream>
 
 using namespace std;
 
-int RGB;
+
 int color;
 //prototype functions
-int protanomalyTest(string& a, string& b);
+int protanomalyTest(string& a);
+int tritanomalyTest(string& a);
+
+
+//ColorVision 2
 
 int main()
 {
-    vector<string> colors;
-    string color;
-    string color2;
     
+    string colors[5] = {"Red", "Green", "Blue", "Yellow", "Violet"};
+    vector <string> inputColors;
+    string inputColor;
+    string blindType;
+
+    ifstream inFS("Colors.txt");
+
+  cout << "What color blindness type would you like to test for?(protanomaly, tritanomaly)" << endl;
+   
+  cin >> blindType;
+  
+    
+    while(getline(inFS, inputColor))
+    {
+      inputColors.push_back(inputColor);
+      
+    }
  
-    //Select color blindness type
-    cout << "Choose 2 colors(red, green, blue, yellow, violet): " << endl;
-    cin >> color;
-    cin >> color2;
-    if(protanomalyTest(color, color2) == 1)
+  if(blindType == "protanomaly")
+  {
+    for(string x: colors)
     {
-      cout << "This color combination includes red or green, which will be difficult for the someone with Protanamoly to distinguish" << endl;
-    }
-    else if(protanomalyTest(color, color2) == 2)
+      if(x == "Red")
+      {
+        cout << "The color " << x <<" will be difficult for the someone with tritanamoly to distinguish" << endl;
+        
+      }
+
+      else if(x == "Green")
+      {
+        cout << "The color " << x <<" will be difficult for the someone with tritanamoly to distinguish" << endl;
+
+      }
+ 
+  }  
+    
+   if (blindType == "tritanomaly") 
+   {
+
+    for(string x: colors)
     {
-      cout << "This color combination will be safe for people with protanamoly" << endl;
+      if(x == "Blue")
+      {
+        cout << "The color " << x <<" will be difficult for the someone with tritanamoly to distinguish" << endl;
+        
+      }
+
+      else if(x == "Yellow")
+      {
+        cout << "The color " << x <<" will be difficult for the someone with tritanamoly to distinguish" << endl;
+
+      }
+      
+
     }
+    
+   }
    
     //Make a function that will test chosen colors against chosen blindness type
 
@@ -38,18 +84,11 @@ int main()
     
   return 0;
 }
-
-int protanomalyTest(string& color, string& color2)
-{
-  string combo = color + color2;
-  if((color == "Red" || color == "red" || color == "Green" || color == "green") || (color2 == "Red" || color2 == "red" || color2 == "Green" || color2 == "green" ))
-  {
-    return 1;
-  }
-
-  else
-  {
-    return 2;
-  }
-  return 0;
 }
+
+
+
+
+
+
+
